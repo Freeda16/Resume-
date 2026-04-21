@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Temiloluwa Onasanya – Resume</title>
+<!-- html2pdf library for easy PDF generation -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" integrity="sha512-GsLlZN/3F2ErC5ifS5QtgpiJtWd43JWSuIgh7mbzZ8zBps+dvLusV+eNQATqgA/HdeKFVgA5v3S/cIrLF7QnIg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<style>
+    * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    }
+
+    body {
+    background: #e2e8f0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, sans-serif;
+    padding: 40px 24px;
+    }
+
+    /* button container styling */
+    .pdf-control {
+      text-align: right;
+      max-width: 1050px;
+      width: 100%;
+      margin-bottom: 20px;
+    }
+
+    .pdf-btn {
+      background: #1a2c3e;
+      border: none;
+      color: white;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 10px 24px;
+      border-radius: 40px;
+      cursor: pointer;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .pdf-btn:hover {
+      background: #facc15;
+      color: #1a2c3e;
+      border-color: #1a2c3e;
+      transform: translateY(-2px);
+    }
+
+    .resume {
+    max-width: 1050px;
+    width: 100%;
+    background-color: #ffffff;
+    border-radius: 32px;
+    box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.25);
+    overflow: hidden;
+    transition: all 0.2s ease;
+    }
+
+    .resume-inner {
+    display: flex;
+    flex-wrap: wrap;
+    }
+
+    .sidebar {
+    background: #1a2c3e;
+    color: #f0f4f8;
+    flex: 1.1;
+    min-width: 260px;
+    padding: 2rem 1.8rem;
+    }
+
+    .name-large {
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+    color: white;
+    border-left: 4px solid #facc15;
+    padding-left: 1rem;
+    }
+
+    .contact-info {
+    margin-top: 1.5rem;
+    margin-bottom: 2rem;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    background: rgba(255,255,255,0.08);
+    padding: 1rem;
+    border-radius: 20px;
+    }
+
+    .contact-info p {
+    margin: 0.3rem 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    word-break: break-word;
+    }
+
+    .section-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    margin: 1.8rem 0 1rem 0;
+    text-transform: uppercase;
+    border-bottom: 2px solid #facc15;
+    display: inline-block;
+    padding-bottom: 4px;
+    color: #facc15;
+    }
+
+    .skill-item {
+    margin-bottom: 0.7rem;
+    }
+
+    .skill-name {
+    font-weight: 500;
+    font-size: 0.9rem;
+    display: block;
+    margin-bottom: 4px;
+    }
+
+    .lang-item {
+    margin-bottom: 0.8rem;
+    }
+    .lang-name {
+    font-weight: 600;
+    font-size: 0.9rem;
+    }
+    .lang-level {
+    font-size: 0.75rem;
+    opacity: 0.8;
+    }
+
+    .education-entry {
+    margin-bottom: 1.2rem;
+    }
+    .edu-title {
+    font-weight: 600;
+    font-size: 0.9rem;
+    }
+    .edu-meta {
+    font-size: 0.75rem;
+    opacity: 0.8;
+    margin-top: 3px;
+    }
+
+    .main-content {
+    flex: 2.2;
+    background: white;
+    padding: 2rem 2rem 2rem 2rem;
+    }
+
+    .summary-text {
+    background: #f8fafc;
+    padding: 1rem 1.2rem;
+    border-radius: 20px;
+    margin-bottom: 1.8rem;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: #1e293b;
+    border-left: 4px solid #facc15;
+    }
+
+    .right-section-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 1.5rem 0 0.8rem 0;
+    letter-spacing: -0.2px;
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 6px;
+    }
+
+    .right-section-title:first-of-type {
+    margin-top: 0;
+    }
+
+    .experience-item {
+    margin-bottom: 1.6rem;
+    }
+    .exp-header {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    align-items: baseline;
+    margin-bottom: 0.3rem;
+    }
+    .exp-role {
+    font-weight: 700;
+    font-size: 1rem;
+    color: #0f172a;
+    }
+    .exp-company {
+    font-weight: 500;
+    color: #facc15;
+    background: #1e293b;
+    display: inline-block;
+    padding: 0px 8px;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    margin-left: 6px;
+    vertical-align: middle;
+    }
+    .exp-date {
+    font-size: 0.75rem;
+    color: #475569;
+    font-weight: 500;
+    }
+    .exp-desc {
+    font-size: 0.85rem;
+    color: #334155;
+    line-height: 1.45;
+    margin-top: 6px;
+    padding-left: 0.5rem;
+    border-left: 2px solid #e2e8f0;
+    }
+    .exp-desc ul {
+    margin-left: 1.2rem;
+    margin-top: 4px;
+    }
+    .exp-desc li {
+    margin-bottom: 0.3rem;
+    }
+
+    .reference-note {
+    margin-top: 2rem;
+    background: #f1f5f9;
+    border-radius: 18px;
+    padding: 1rem 1.2rem;
+    font-size: 0.8rem;
+    color: #1e293b;
+    }
+    .ref-emails {
+    font-family: monospace;
+    background: white;
+    padding: 6px 12px;
+    border-radius: 30px;
+    display: inline-block;
+    margin-top: 8px;
+    font-size: 0.8rem;
+    }
+
+    hr {
+    margin: 0.8rem 0;
+    border: 0;
+    height: 1px;
+    background: #e2e8f0;
+    }
+
+    .skill-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+    }
+    .chip {
+    background: rgba(255,255,255,0.15);
+    padding: 4px 12px;
+    border-radius: 40px;
+    font-size: 0.75rem;
+    font-weight: 400;
+    }
+
+    @media (max-width: 780px) {
+    body {
+        padding: 20px 16px;
+    }
+    .sidebar, .main-content {
+        flex: auto;
+        width: 100%;
+    }
+    .exp-header {
+        flex-direction: column;
+        gap: 4px;
+    }
+    }
+
+
+    @media print {
+    body {
+        background: white;
+        padding: 0;
+        margin: 0;
+    }
+    .resume {
+        box-shadow: none;
+        border-radius: 0;
+        max-width: 100%;
+    }
+    .sidebar {
+        background: #1a2c3e;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+    .chip {
+        background: rgba(0,0,0,0.1);
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+    .pdf-control {
+        display: none;
+    }
+    }
+</style>
+</head>
+<body>
+
+<div class="pdf-control">
+  <button class="pdf-btn" id="saveAsPdfBtn">
+    📄 Save as PDF
+  </button>
+</div>
+
+<div class="resume" id="resumeContainer">
+<div class="resume-inner">
+
+    <div class="sidebar">
+    <div class="name-large">Temiloluwa<br>Onasanya</div>
+    
+    <div class="contact-info">
+        <p>📍 Ikeja, 100001 Lagos, Nigeria</p>
+        <p>📞 +234810557167</p>
+        <p>✉️ onassytemi@gmail.com</p>
+      </div>
+
+      <div class="section-title">Core Skills</div>
+      <div class="skill-chips">
+        <span class="chip">Data entry</span>
+        <span class="chip">Telephone comm.</span>
+        <span class="chip">Team collaboration</span>
+        <span class="chip">Time management</span>
+        <span class="chip">Planning</span>
+        <span class="chip">Calm under pressure</span>
+        <span class="chip">Problem solving</span>
+        <span class="chip">Front-end development</span>
+        <span class="chip">UI design</span>
+        <span class="chip">JavaScript frameworks</span>
+      </div>
+
+      <div class="section-title">Languages</div>
+      <div class="lang-item">
+        <div class="lang-name">English</div>
+        <div class="lang-level">Proficient</div>
+      </div>
+      <div class="lang-item">
+        <div class="lang-name">Yoruba</div>
+        <div class="lang-level">Native</div>
+      </div>
+      <div class="lang-item">
+        <div class="lang-name">Korean</div>
+        <div class="lang-level">Elementary · actively learning</div>
+      </div>
+
+      <div class="section-title">Education</div>
+      <div class="education-entry">
+        <div class="edu-title">High School Diploma</div>
+        <div class="edu-meta">St Graags College, Mafoluku, Oshodi, Lagos · Aug 2022</div>
+      </div>
+      <div class="education-entry">
+        <div class="edu-title">Diploma in Software Development</div>
+        <div class="edu-meta">(Front-End Dev) — Aptech Computer Education<br>Ajao Estate, Lagos</div>
+      </div>
+    </div>
+
+    <div class="main-content">
+      <div class="summary-text">
+        🚀 Innovative Front-End Developer with expertise in user interface design and JavaScript frameworks. 
+        Enhances project outcomes through effective planning and collaboration. Detail-oriented with strong 
+        time management and scheduling abilities, supporting executives by managing appointments and ensuring 
+        operational efficiency.
+      </div>
+
+      <div class="right-section-title">Professional Experience</div>
+      
+      <div class="experience-item">
+        <div class="exp-header">
+          <span class="exp-role">Personal Assistant <span class="exp-company">Virgin Outdoor Ltd</span></span>
+          <span class="exp-date">July 2024 – January 2026</span>
+        </div>
+        <div class="exp-desc">
+          <ul>
+            <li>Managed daily schedules for executives and ensured timely appointments.</li>
+            <li>Handled correspondence, responding to inquiries promptly and professionally.</li>
+            <li>Executed errands to facilitate daily operations, allowing employer to prioritize critical responsibilities.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="experience-item">
+        <div class="exp-header">
+          <span class="exp-role">Personal Assistant <span class="exp-company">QC Collectons</span></span>
+          <span class="exp-date">September 2022 – February 2024</span>
+        </div>
+        <div class="exp-desc">
+          <ul>
+            <li>Coordinated meetings and events, securing venues and preparing materials to ensure seamless execution.</li>
+            <li>Managed daily schedules for executives to ensure efficient time management.</li>
+            <li>Executed daily errands to support operational tasks, allowing employer to prioritize critical responsibilities.</li>
+        </ul>
+        </div>
+    </div>
+
+    <div class="right-section-title">Technical Edge</div>
+      <div class="summary-text" style="background:#fff; border-left-color:#1a2c3e; margin-bottom:0.5rem;">
+        ⚡ Combines executive-level organizational discipline with modern front-end development (JavaScript frameworks, UI design). 
+        Proven ability to plan under pressure, collaborate across teams, and bring user-centered thinking to every project.
+    </div>
+
+    <div class="reference-note">
+        📌 <strong>References</strong><br>
+        Professional references available upon request. Recommenders:
+        <div class="ref-emails">
+        ✉️ kunlehamilton@gmail.com &nbsp;|&nbsp; ✉️ chemtemy4@gmail.com
+        </div>
+        <div style="font-size:0.7rem; margin-top:8px; opacity:0.7;">* former employers / project collaborators</div>
+    </div>
+
+      <hr>
+      <div style="font-size:0.7rem; text-align:right; color:#94a3b8; margin-top: 8px;">
+        Temiloluwa Onasanya · portfolio & development projects available on request
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function() {
+    const pdfBtn = document.getElementById('saveAsPdfBtn');
+    const resumeElement = document.getElementById('resumeContainer');
+
+    async function generatePDF() {
+      if (!resumeElement) return;
+
+      const originalText = pdfBtn.innerHTML;
+      pdfBtn.innerHTML = '⏳ Generating PDF...';
+      pdfBtn.disabled = true;
+
+      try {
+        const opt = {
+          margin:        [0.5, 0.5, 0.5, 0.5], 
+          filename:     'Temiloluwa_Onasanya_Resume.pdf',
+          image:        { type: 'jpeg', quality: 0.98 },
+          html2canvas:  { scale: 2, letterRendering: true, useCORS: false, logging: false },
+          jsPDF:        { unit: 'in', format: 'a4', orientation: 'portrait' }
+        };
+        
+        await html2pdf().set(opt).from(resumeElement).save();
+      } catch (error) {
+        console.error('PDF generation error:', error);
+        alert('Unable to generate PDF. Please try again or use browser print (Ctrl+P).');
+      } finally {
+        pdfBtn.innerHTML = originalText;
+        pdfBtn.disabled = false;
+      }
+    }
+
+    if (pdfBtn) {
+      pdfBtn.addEventListener('click', generatePDF);
+    }
+    
+  })();
+</script>
+
+</body>
+</html>
